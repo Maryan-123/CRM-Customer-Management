@@ -1,0 +1,34 @@
+--
+-- Table structures
+--
+
+CREATE TABLE `customers` (
+  `id` int(11) PRIMARY KEY AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  `gender` varchar(10) NOT NULL,
+  `phone` varchar(100) NOT NULL,
+  `email` varchar(100) UNIQUE,
+  `address` varchar(100) NOT NULL,
+  `date` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+);
+
+CREATE TABLE `contacts` (
+  `id` int(11) PRIMARY KEY AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  `gender` varchar(10) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `contact_method` varchar(100) NOT NULL,
+  `message` text NOT NULL,
+  `date` date NOT NULL
+);
+
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL UNIQUE,
+  `password` varchar(100) NOT NULL,
+  `status` varchar(10) NOT NULL DEFAULT 'Active',
+  `user_session` varchar(100) NOT NULL,
+  `date` date NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
